@@ -1,9 +1,12 @@
 import React, { useState } from 'react';
-
+import bitmapImage from './assets/Bitmap.png';  
+import frameImage from './assets/life.svg';  
+import  groupImage from './assets/Group.png'; 
+import kongaImage from './assets/konga.webp'; 
 function App() {
   const [activeTab, setActiveTab] = useState('Overview');
 
-  // ICONS - Explicitly forced colors for visibility
+
   const Icons = {
     Search: ({ size = 20 }) => (
       <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -28,22 +31,18 @@ function App() {
     )
   };
 
-  const ProductCard = ({ title, price, oldPrice, savings, image, tag }) => (
+  const ProductCard = ({ title, price, oldPrice, savings, image  }) => (
     <div className="bg-white p-4 border-r border-b border-gray-100 relative hover:shadow-lg transition-shadow cursor-pointer group flex flex-col min-h-[380px]">
-      {tag && (
-        <span className={`absolute top-0 left-0 text-[10px] font-bold text-white px-2 py-0.5 z-10 ${tag.includes('-') || tag === 'SALE' ? 'bg-[#ed017f]' : 'bg-[#008d33]'}`}>
-          {tag}
-        </span>
-      )}
+      
       <div className="h-44 flex items-center justify-center mb-4 pt-4">
         <img src={image} alt={title} className="max-h-full object-contain" />
       </div>
       <div className="flex flex-col flex-1">
         <h4 className="text-[11px] text-gray-700 leading-tight mb-2 h-8 line-clamp-2">{title}</h4>
-        <div className="text-sm font-bold">₦{price}</div>
-        <div className="flex items-center gap-2 mt-0.5">
-          <span className="text-[10px] text-gray-400 line-through font-normal">₦{oldPrice}</span>
+        <div className="text-sm font-bold">₦{price}
+           <span className="text-[10px] text-gray-400  font-normal">₦{oldPrice}</span>
         </div>
+        
         <div className="text-[10px] text-[#008d33] font-medium mt-0.5">You Save ₦{savings}</div>
         
         <div className="mt-auto pt-3">
@@ -58,11 +57,11 @@ function App() {
   );
 
   const productData = [
-    { title: "HP Sprocket Photo Printer - Black +10 Free Zinc Sticky Paper", price: "28,500", oldPrice: "29,500", savings: "1,000", tag: null, image: "https://m.media-amazon.com/images/I/71XmbeHh+YL._AC_SL1500_.jpg" },
-    { title: "HP Sprocket Photo Printer - Black +10 Free Zinc Sticky Paper", price: "28,500", oldPrice: "29,500", savings: "1,000", tag: "NEW", image: "https://m.media-amazon.com/images/I/71R2o5-kQGL._AC_SL1500_.jpg" },
-    { title: "HP Sprocket Photo Printer - Black +10 Free Zinc Sticky Paper", price: "28,500", oldPrice: "29,500", savings: "1,000", tag: null, image: "https://m.media-amazon.com/images/I/61Wf7vS2WPL._AC_SL1000_.jpg" },
-    { title: "HP Sprocket Photo Printer - Black +10 Free Zinc Sticky Paper", price: "28,500", oldPrice: "29,500", savings: "1,000", tag: "-2% OFF", image: "https://m.media-amazon.com/images/I/61W8u3F-YAL._AC_SL1500_.jpg" },
-    { title: "HP Sprocket Photo Printer - Black +10 Free Zinc Sticky Paper", price: "28,500", oldPrice: "29,500", savings: "1,000", tag: "SALE", image: "https://m.media-amazon.com/images/I/71R2o5-kQGL._AC_SL1500_.jpg" },
+    { title: "HP Sprocket Photo ", price: "28,500", oldPrice: "29,500", savings: "1,000", image: kongaImage },
+    { title: "HP Sprocket Photo ", price: "28,500", oldPrice: "29,500", savings: "1,000", image: kongaImage},
+    { title: "HP Sprocket Photo ", price: "28,500", oldPrice: "29,500", savings: "1,000",  image: kongaImage },
+    { title: "HP Sprocket Photo ", price: "28,500", oldPrice: "29,500", savings: "1,000",  image: kongaImage },
+    { title: "HP Sprocket Photo ", price: "28,500", oldPrice: "29,500", savings: "1,000",  image: kongaImage },
   ];
 
   return (
@@ -72,13 +71,8 @@ function App() {
       <header className="sticky top-0 z-50">
         <div className="bg-[#ed017f] text-white py-3 px-6 flex items-center justify-between">
           <div className="flex items-center gap-10">
-            {/* LOGO SPACE FOR IMAGE */}
-            <div 
-              style={{ width: '110px', height: '21.4px', borderRadius: '3px' }}
-              className="border border-white/30 flex items-center justify-center bg-white/10"
-            >
-                <span className="text-[8px] opacity-50 uppercase">Logo Image</span>
-            </div>
+            {groupImage && <img src={groupImage} alt="Konga Logo" className="w-24 h-auto object-contain" />}
+        
             <div className="hidden md:flex gap-5 text-sm font-medium">
               <span className="hover:opacity-80 cursor-pointer">Store Locator</span>
               <span className="flex items-center gap-1 hover:opacity-80 cursor-pointer">Help <Icons.ChevronDown /></span>
@@ -116,8 +110,8 @@ function App() {
         <div className="bg-[#941c5a] text-white text-[11px] font-bold uppercase py-3 px-6 flex items-center overflow-x-auto whitespace-nowrap scrollbar-hide">
           <div className="flex gap-8 items-center">
             <span className="flex items-center gap-2 cursor-pointer mr-4">
-              <Icons.Menu />
               All Categories
+             <Icons.Menu />
             </span>
             <span className="cursor-pointer opacity-90 hover:opacity-100">Phones & Tablets</span>
             <span className="cursor-pointer opacity-90 hover:opacity-100">Computers & Accessories</span>
@@ -130,26 +124,25 @@ function App() {
         </div>
       </header>
 
-      {/* MAIN CONTENT AREA */}
+     
       <main className="max-w-[1300px] mx-auto p-4">
         
-        {/* BREADCRUMBS */}
         <div className="flex items-center gap-2 text-[10px] text-gray-500 mb-2 py-2">
           <span>Home</span> <Icons.ChevronRight />
           <span>Konga Fashion</span> <Icons.ChevronRight />
           <span>Women</span> <Icons.ChevronRight />
           <span>Dresses</span> <Icons.ChevronRight />
-          <span className="text-gray-400">Sleeveless Skater Dress - Multicolour</span>
+          <span className="text-red-400">Sleeveless Skater Dress - Multicolour</span>
         </div>
 
         <h2 className="text-xl font-bold mb-4 text-gray-900">Womens Dresses</h2>
 
-        {/* PRODUCT DETAIL CARD */}
+      
         <div className="bg-white p-8 rounded-sm shadow-sm flex flex-col md:flex-row gap-10">
           
           <div className="md:w-[45%] flex items-center justify-center p-6 bg-white">
             <img 
-              src="https://images.unsplash.com/photo-1510557880182-3d4d3cba3f21?q=80&w=1000&auto=format&fit=crop" 
+              src= {bitmapImage}
               alt="Apple iPhone X" 
               className="max-h-[500px] w-auto object-contain"
             />
@@ -159,12 +152,16 @@ function App() {
             <div className="flex items-center gap-2 mb-4">
               <span className="bg-[#ff990011] text-[#ff9900] text-[10px] px-2 py-0.5 font-bold uppercase border border-[#ff990033] rounded-sm">Official Store</span>
               
-              {/* KONGANOW IMAGE SPACE */}
+         
               <div 
                 style={{ width: '110px', height: '21.4px', borderRadius: '3px' }}
-                className="border border-[#ed017f33] bg-[#ed017f11] flex items-center justify-center"
+                className="border border-[#fef2f9] bg-[#fef2f9] flex items-center justify-center"
               >
-                  <span className="text-[7px] text-[#ed017f] font-bold uppercase">KongaNow Image</span>
+                <img 
+                src={frameImage} 
+                 alt="KongaNow" 
+                 className="w-full h-full object-contain"
+                />
               </div>
             </div>
             
@@ -174,23 +171,24 @@ function App() {
             <hr className="border-gray-100 mb-6" />
             
             <div className="text-[28px] font-bold mb-6 text-gray-900">₦195,000</div>
-            
-            <div className="flex items-center gap-8 mb-8">
-              <div className="flex items-center">
-                <span className="text-[11px] font-bold text-gray-500 mr-3">Quantity:</span>
-                <div className="flex items-center border border-gray-200 rounded overflow-hidden">
-                    <button className="w-8 h-8 flex items-center justify-center text-gray-400 border-r border-gray-100 hover:bg-gray-50">-</button>
-                    <span className="w-10 h-8 flex items-center justify-center text-sm font-bold">1</span>
-                    <button className="w-8 h-8 flex items-center justify-center text-gray-400 border-l border-gray-100 hover:bg-gray-50">+</button>
-                </div>
-              </div>
-              <div className="text-[10px] leading-tight border-l pl-4 border-gray-100">
-                <span className="text-[#ed017f] font-medium">Call us for Bulk Purchases:</span> <br />
-                <span className="font-bold text-[#ed017f] text-[11px]">07080635700</span>
-              </div>
-            </div>
+          <div className="flex flex-col gap-4 mb-8">
+  
+  <div className="flex items-center">
+    <span className="text-[11px] font-bold text-gray-500 mr-3">Quantity:</span>
+    <div className="flex items-center border border-gray-200 rounded overflow-hidden">
+      <button className="w-8 h-8 flex items-center justify-center text-gray-400 border-r border-gray-100 hover:bg-gray-50">-</button>
+      <span className="w-10 h-8 flex items-center justify-center text-sm font-bold">1</span>
+      <button className="w-8 h-8 flex items-center justify-center text-gray-400 border-l border-gray-100 hover:bg-gray-50">+</button>
+    </div>
+  </div>
 
-            {/* ACTION BUTTONS - FIXED COLORS */}
+  <div className="text-[10px] leading-tight">
+    <span className="text-[#ed017f] font-medium">Call us for Bulk Purchases:</span> <br />
+    <span className="font-bold text-[#ed017f] text-[11px]">07080635700</span>
+  </div>
+</div>
+
+          
             <div className="flex items-center gap-4 pt-4 border-t border-gray-100">
               <button 
                 className="text-white font-bold rounded-[6px] flex items-center justify-center shadow-md hover:bg-[#4ea176] transition-colors"
@@ -241,7 +239,7 @@ function App() {
           </div>
         </div>
 
-        {/* TABS COMPONENT */}
+  
         <div className="mt-8 bg-white border border-gray-100 shadow-sm">
           <div className="flex border-b border-gray-100 overflow-x-auto bg-white">
             {['Overview', 'Description', 'Box Content', 'Shipping', 'Warranty', 'Return Policy', 'Reviews'].map((tab) => (
@@ -268,37 +266,37 @@ function App() {
           </div>
         </div>
 
-        {/* SIMILAR ITEMS SECTION */}
+       
         <div className="mt-12">
           <div className="flex justify-between items-center mb-4">
             <h3 className="text-[13px] font-bold text-gray-700 px-1">Similar Items You May Like</h3>
           </div>
-          <div className="bg-white rounded-sm shadow-sm border border-gray-100 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 relative">
-            {productData.map((prod, idx) => (
-              <ProductCard key={idx} {...prod} />
-            ))}
-            <button className="absolute -right-5 top-1/2 -translate-y-1/2 bg-white shadow-xl border border-gray-100 rounded-full w-10 h-10 flex items-center justify-center z-20 hover:scale-110 transition-transform">
-              <Icons.ChevronRight color="#333333" size={24} />
-            </button>
-          </div>
+      <div className="bg-white rounded-sm shadow-sm border border-gray-100 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 relative">
+  {productData.map((prod, idx) => (
+    <ProductCard key={idx} {...prod} />
+  ))}
+  <button className="absolute -right-5 top-1/2 -translate-y-1/2 bg-white shadow-xl border border-gray-100 rounded-full w-10 h-10 flex items-center justify-center z-20 hover:scale-110 transition-transform">
+    <Icons.ChevronRight color="#333333" size={24} />
+  </button>
+</div>
         </div>
 
-        {/* POPULAR PRODUCTS SECTION */}
+     
         <div className="mt-12 mb-12">
           <h3 className="text-[13px] font-bold text-gray-700 mb-4 px-1">Other Popular Products</h3>
-          <div className="bg-white rounded-sm shadow-sm border border-gray-100 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 relative">
-            {productData.map((prod, idx) => (
-              <ProductCard key={idx} {...prod} />
-            ))}
-            <button className="absolute -right-5 top-1/2 -translate-y-1/2 bg-white shadow-xl border border-gray-100 rounded-full w-10 h-10 flex items-center justify-center z-20 hover:scale-110 transition-transform">
-              <Icons.ChevronRight color="#333333" size={24} />
-            </button>
-          </div>
+       <div className="bg-white rounded-sm shadow-sm border border-gray-100 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 relative">
+  {productData.map((prod, idx) => (
+    <ProductCard key={idx} {...prod} />
+  ))}
+  <button className="absolute -right-5 top-1/2 -translate-y-1/2 bg-white shadow-xl border border-gray-100 rounded-full w-10 h-10 flex items-center justify-center z-20 hover:scale-110 transition-transform">
+    <Icons.ChevronRight color="#333333" size={24} />
+  </button>
+</div>
         </div>
 
       </main>
 
-      {/* FOOTER */}
+     
       <footer className="bg-[#121212] text-white">
         <div className="bg-[#2e2e2e] py-8">
             <div className="max-w-[1300px] mx-auto px-6 flex flex-wrap gap-8 justify-between items-center">
@@ -376,5 +374,11 @@ function App() {
     </div>
   );
 };
+console.log(document.querySelectorAll('*').forEach(el => {
+  if (el.scrollWidth > document.documentElement.clientWidth) {
+    console.log('Overflowing element:', el, 'Width:', el.scrollWidth);
+    el.style.border = '3px solid red';
+  }
+}));
 
 export default App;
