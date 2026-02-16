@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import bitmapImage from './assets/Bitmap.png';  
-import frameImage from './assets/life.svg';  
+import lifeImage from './assets/life.svg';  
 import  groupImage from './assets/Group.png'; 
 import kongaImage from './assets/konga.webp'; 
 function App() {
@@ -31,7 +31,8 @@ function App() {
     )
   };
 
-  const ProductCard = ({ title, price, oldPrice, savings, image  }) => (
+function ProductCard({ title, price, oldPrice, savings, image }) {
+  return (
     <div className="bg-white p-4 border-r border-b border-gray-100 relative hover:shadow-lg transition-shadow cursor-pointer group flex flex-col min-h-[380px]">
       
       <div className="h-44 flex items-center justify-center mb-4 pt-4">
@@ -55,7 +56,7 @@ function App() {
       </div>
     </div>
   );
-
+}
   const productData = [
     { title: "HP Sprocket Photo ", price: "28,500", oldPrice: "29,500", savings: "1,000", image: kongaImage },
     { title: "HP Sprocket Photo ", price: "28,500", oldPrice: "29,500", savings: "1,000", image: kongaImage},
@@ -67,7 +68,6 @@ function App() {
   return (
     <div className="min-h-screen bg-[#f2f2f2] font-sans text-gray-800">
       
-      {/* PRIMARY HEADER */}
       <header className="sticky top-0 z-50">
         <div className="bg-[#ed017f] text-white py-3 px-6 flex items-center justify-between">
           <div className="flex items-center gap-10">
@@ -106,7 +106,6 @@ function App() {
           </div>
         </div>
         
-        {/* SUB NAV BAR */}
         <div className="bg-[#941c5a] text-white text-[11px] font-bold uppercase py-3 px-6 flex items-center overflow-x-auto whitespace-nowrap scrollbar-hide">
           <div className="flex gap-8 items-center">
             <span className="flex items-center gap-2 cursor-pointer mr-4">
@@ -158,7 +157,7 @@ function App() {
                 className="border border-[#fef2f9] bg-[#fef2f9] flex items-center justify-center"
               >
                 <img 
-                src={frameImage} 
+                src={lifeImage}
                  alt="KongaNow" 
                  className="w-full h-full object-contain"
                 />
@@ -272,9 +271,9 @@ function App() {
             <h3 className="text-[13px] font-bold text-gray-700 px-1">Similar Items You May Like</h3>
           </div>
       <div className="bg-white rounded-sm shadow-sm border border-gray-100 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 relative">
-  {productData.map((prod, idx) => (
-    <ProductCard key={idx} {...prod} />
-  ))}
+  {productData.map(function(prod, idx) {
+  return <ProductCard key={idx} {...prod} />;
+})}
   <button className="absolute -right-5 top-1/2 -translate-y-1/2 bg-white shadow-xl border border-gray-100 rounded-full w-10 h-10 flex items-center justify-center z-20 hover:scale-110 transition-transform">
     <Icons.ChevronRight color="#333333" size={24} />
   </button>
@@ -285,9 +284,9 @@ function App() {
         <div className="mt-12 mb-12">
           <h3 className="text-[13px] font-bold text-gray-700 mb-4 px-1">Other Popular Products</h3>
        <div className="bg-white rounded-sm shadow-sm border border-gray-100 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 relative">
-  {productData.map((prod, idx) => (
-    <ProductCard key={idx} {...prod} />
-  ))}
+ {productData.map(function(prod, idx) {
+  return <ProductCard key={idx} {...prod} />;
+})}
   <button className="absolute -right-5 top-1/2 -translate-y-1/2 bg-white shadow-xl border border-gray-100 rounded-full w-10 h-10 flex items-center justify-center z-20 hover:scale-110 transition-transform">
     <Icons.ChevronRight color="#333333" size={24} />
   </button>
@@ -374,11 +373,8 @@ function App() {
     </div>
   );
 };
-console.log(document.querySelectorAll('*').forEach(el => {
-  if (el.scrollWidth > document.documentElement.clientWidth) {
-    console.log('Overflowing element:', el, 'Width:', el.scrollWidth);
-    el.style.border = '3px solid red';
-  }
-}));
+
+
+
 
 export default App;
