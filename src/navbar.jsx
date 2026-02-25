@@ -59,13 +59,13 @@ export default function Navbar() {
             <input
               type="text"
               placeholder="Search for products, brands and categories..."
-              className="w-full py-2.5 px-5 rounded-l-[4px] text-black outline-none placeholder:text-gray-400 text-sm h-10 border-none"
+              className="w-full py-2.5 px-5 rounded-l-[4px] text-black outline-none placeholder:text-gray-400 text-sm h-10 border-none bg-white"
             />
             <Button
               variant="ghost"
               size="md"
               aria-label="Search"
-              className="!rounded-l-none !rounded-r-[4px] h-10 px-5 !bg-[#ff9900] hover:!bg-[#e68a00]"
+              className="!rounded-l-none !rounded-r-[4px] h-10 px-3 !bg-[#ff9900] hover:!bg-[#e68a00]"
             >
               <Icons.Search />
             </Button>
@@ -76,7 +76,7 @@ export default function Navbar() {
         <div className="flex items-center gap-8 text-[13px] font-bold">
           <span className="cursor-pointer hover:opacity-80">Sell On Konga</span>
           <span className="cursor-pointer hover:opacity-80">Login / Signup</span>
-          <div className="bg-[#008d33] flex items-center gap-3 py-2 px-5 rounded-[4px] cursor-pointer hover:bg-green-700 shadow-sm">
+          <div className="bg-[#008d33] flex items-center gap-3 py-2 px-1 rounded-[4px] cursor-pointer hover:bg-green-700 shadow-sm">
             <Icons.ShoppingCart />
             <span>My Cart</span>
             <span className="bg-white text-[#008d33] px-2 py-0.5 rounded-sm text-[11px] font-black">0</span>
@@ -84,7 +84,6 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Category Bar */}
       <div className="bg-[#941c5a] text-white text-[11px] font-bold uppercase py-3 px-6 flex items-center overflow-x-auto whitespace-nowrap scrollbar-hide">
         <div className="flex gap-8 items-center">
           <span className="flex items-center gap-2 cursor-pointer mr-4">

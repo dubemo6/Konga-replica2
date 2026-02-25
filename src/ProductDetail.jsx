@@ -66,12 +66,11 @@ export default function ProductDetail({ product = {} }) {
             </div>
           </div>
 
-          <h3 className="text-xl font-bold mb-2 text-gray-800 leading-tight">{name}</h3>
-          <p className="text-[11px] text-gray-400 mb-4">
-            Product Code: <span className="text-[#008d33] font-medium">{code}</span> | Brand:{' '}
-            <span className="text-[#008d33] font-medium">{brand}</span>
-          </p>
-
+          <h3 className="text-[25px] font-medium mb-2 text-gray-800 leading-tight">{name}</h3>
+<p className="text-[11px] text-gray-400 mb-4">
+  Product Code: <span className="text-[#008d33] font-medium">{code}</span> | Brand:{' '}
+  <span className="text-[#008d33] font-medium">{brand}</span>
+</p>
           <hr className="border-gray-100 mb-6" />
 
           <div className="text-[28px] font-bold mb-6 text-gray-900">₦{price}</div>

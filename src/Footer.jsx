@@ -14,7 +14,7 @@ const SOCIAL_ICONS = ['f', 't', 'i', 'y', 'g'];
 export default function Footer() {
   return (
     <footer className="bg-[#121212] text-white">
-      {/* Support & Newsletter Bar */}
+      
       <div className="bg-[#2e2e2e] py-8">
         <div className="max-w-[1300px] mx-auto px-6 flex flex-wrap gap-8 justify-between items-center">
           <div className="flex gap-10">
